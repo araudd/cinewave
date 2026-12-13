@@ -1,5 +1,5 @@
 
-const API_URL = "https://cinewave-backend-pk49.onrender.com";
+const API_URL = "https://cinewave-backend-pk49.onrender.com/api/movies";
 
 const movieGrid = document.getElementById("movieGrid");
 const seriesGrid = document.getElementById("seriesGrid");
