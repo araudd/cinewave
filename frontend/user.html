@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CineWave Admin</title>
+    <style>
+        body {
+            background: #10121c;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        form {
+            max-width: 500px;
+            margin: auto;
+            background: #1d2030;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        input, textarea, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border-radius: 6px;
+            border: none;
+        }
+
+        button {
+            background: #ff493d;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+<form id="movieForm">
+
+    <h1>CINEWAVE ADMIN</h1>
+
+    <input type="password" id="adminKey"
+           placeholder="Admin Key" required>
+
+    <input id="title"
+           placeholder="Movie Title" required>
+
+    <textarea id="description"
+              placeholder="Movie Description"></textarea>
+
+    <input type="number" id="year"
+           placeholder="Release Year">
+
+    <input id="genre"
+           placeholder="Genre">
+
+    <input type="url" id="poster"
+           placeholder="Poster URL" required>
+
+    <input type="url" id="videoUrl"
+           placeholder="Movie Video URL" required>
+
+    <select id="type">
+        <option value="movie">Movie</option>
+        <option value="series">Web Series</option>
+    </select>
+
+    <button type="submit">Publish Movie</button>
+
+    <p id="message"></p>
+
+</form>
+
+<script>
+
+const API_URL =
+"https://cinewave-backend-pk49.onrender.com/api/movies";
+
+const get = id => document.getElementById(id);
+
+get("movieForm").addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    const movie = {
+        title: get("title").value,
+        description: get("description").value,
+        year: Number(get("year").value) || undefined,
+        genre: get("genre").value,
+        poster: get("poster").value,
+        videoUrl: get("videoUrl").value,
+        type: get("type").value,
+        isPublished: true
+    };
+
+    get("message").textContent = "Publishing...";
+
+    try {
+
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "x-admin-key": get("adminKey").value
+            },
+            body: JSON.stringify(movie)
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+
+            get("message").textContent =
+                "Movie published successfully!";
+
+            get("movieForm").reset();
+
+        } else {
+
+            get("message").textContent =
+                data.message || "Publishing failed";
+
+        }
+
+    } catch (error) {
+
+        get("message").textContent = error.message;
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
