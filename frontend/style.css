@@ -1,0 +1,283 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0b0b0f;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    height: 75px;
+    background: #111116;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #e50914;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #e50914;
+}
+
+#searchInput {
+    padding: 11px 15px;
+    border: 1px solid #444;
+    border-radius: 5px;
+    background: #202027;
+    color: white;
+    outline: none;
+    width: 190px;
+}
+
+.hero {
+    min-height: 470px;
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+    background:
+        linear-gradient(90deg, #0b0b0f 5%, rgba(11,11,15,.85) 45%, rgba(11,11,15,.2)),
+        linear-gradient(135deg, #30202e, #151b35 55%, #421b25);
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.tag {
+    color: #ff3545;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 62px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero-content > p:not(.tag) {
+    color: #ccc;
+    line-height: 1.7;
+    max-width: 450px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+.hero button {
+    background: #e50914;
+    color: white;
+    padding: 14px 28px;
+    margin-top: 25px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.hero button:hover {
+    background: #b80710;
+}
+
+.movie-section {
+    padding: 45px 6%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 24px;
+}
+
+.section-heading span {
+    color: #999;
+    font-size: 13px;
+}
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 22px;
+}
+
+.movie-card {
+    background: #17171e;
+    border-radius: 9px;
+    overflow: hidden;
+    transition: transform .3s;
+}
+
+.movie-card:hover {
+    transform: translateY(-7px);
+}
+
+.movie-poster {
+    height: 240px;
+    background: linear-gradient(145deg, #34344a, #713047);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 15px;
+    font-size: 25px;
+    font-weight: bold;
+    color: white;
+}
+
+.movie-info {
+    padding: 14px;
+}
+
+.movie-info h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.movie-info p {
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.watch-btn {
+    width: 100%;
+    padding: 10px;
+    color: white;
+    background: #e50914;
+    border-radius: 4px;
+}
+
+.watch-btn:hover {
+    background: #bd0710;
+}
+
+#emptyMessage {
+    color: #aaa;
+    padding: 25px 0;
+}
+
+.player-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0,0,0,.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.player-modal[hidden] {
+    display: none;
+}
+
+.player-box {
+    position: relative;
+    width: 850px;
+    max-width: 100%;
+}
+
+.player-box h2 {
+    margin-bottom: 20px;
+}
+
+.player-box video {
+    width: 100%;
+    background: black;
+    border-radius: 8px;
+}
+
+.player-box p {
+    color: #aaa;
+    margin-top: 12px;
+}
+
+.close-btn {
+    position: absolute;
+    right: 0;
+    top: -35px;
+    background: transparent;
+    color: white;
+    font-size: 25px;
+}
+
+footer {
+    background: #111116;
+    text-align: center;
+    padding: 35px;
+    color: #999;
+    line-height: 2;
+}
+
+@media(max-width: 700px) {
+    .navbar {
+        height: auto;
+        padding: 18px;
+        flex-wrap: wrap;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+
+    #searchInput {
+        width: 150px;
+    }
+
+    .hero {
+        min-height: 400px;
+        padding: 40px 7%;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .movie-poster {
+        height: 190px;
+    }
+}
